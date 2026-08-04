@@ -9,7 +9,7 @@ A **NotebookLM-style AI research assistant** built on **Python + FastAPI** and N
 ## ✨ Features
 
 - **Projects** — landing page where you create and name research workspaces
-- **Upload sources** — drag-and-drop **PDFs** and paste **URLs** (auto-extracted via Readability)
+- **Upload sources** — drag-and-drop **PDFs**, **DOCX**, and **text files** (txt, md, csv, html, json, …), or paste **URLs** (auto-extracted via Readability)
 - **Multi-select sources** — ask questions against only the sources you pick (or all)
 - **Grounded answers with citations** — clickable `[1]`, `[2]` superscripts mapped to source cards
 - **Agent engine** — automatically routes to:
@@ -22,23 +22,23 @@ A **NotebookLM-style AI research assistant** built on **Python + FastAPI** and N
 ## 🚀 Quick start
 
 ```bash
-# 1. Install dependencies (creates .venv + installs requirements.txt)
-run.bat
+# 1. Install dependencies
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
 
 # 2. Add your NVIDIA API key (free at https://build.nvidia.com)
-#    -> edit .env and paste your nvapi-... key
+#    -> copy .env.example to .env and paste your nvapi-... key
 
-# 3. Open
+# 3. Start the dev server
+.venv\Scripts\python -m uvicorn app:app --reload --port 3000
+
+# 4. Open
 #    http://localhost:3000
 ```
 
-Manual alternative:
-
-```bash
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m uvicorn app:app --reload --port 3000
-```
+> Windows users on a local checkout can use the convenience launcher `run.bat`
+> instead (creates `.venv`, installs deps, starts uvicorn on `:3000`). It is
+> kept local and intentionally **not** committed to the repo.
 
 Your key is read from `.env` (git-ignored). Uploaded files and the SQLite database are stored under `data/` (also git-ignored).
 
@@ -71,24 +71,38 @@ Question ─► Classifier (agent) ─┬─ grounded → vector KNN over your s
 - **Frontend**: Jinja2 templates + Tailwind + a small vanilla-JS file (`static/app.js`) that streams the SSE chat and renders cited markdown.
 - **100% free**: every call goes to NVIDIA's free NIM API (build.nvidia.com) — no paid tools or endpoints.
 
+## 🧪 Tests
+
+```bash
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m pytest -q
+```
+
+The suite (90+ tests) covers chunking, embedding batching, vector + keyword search, parsers, agent orchestration, server-side markdown rendering, the FastAPI endpoints, and end-to-end ingest → chat flows (NVIDIA calls mocked).
+
 ## 🛠️ Scripts
 
 ```bash
-run.bat                        # venv setup + dev server (uvicorn --reload on :3000)
+run.bat                        # [local only] venv setup + dev server (uvicorn --reload on :3000)
+pytest                         # run the test suite (requirements-dev.txt)
 ```
 
 ## 📁 Project layout
 
 ```
 app.py                    # FastAPI app: pages + /api/* routes (incl. SSE chat)
-config.py, db.py          # config, SQLite + sqlite-vec store
+config.py, db.py          # config · SQLite + sqlite-vec store
+ids.py                    # id + timestamp helpers
 nvidia.py, embed.py       # NVIDIA NIM client (chat / embeddings)
 chunk.py, ingest.py       # ingestion
 vector.py                 # vector + keyword search
+render.py                 # server-side markdown + citation-button rendering
 parsers/                  # pdf (pypdf) · docx (python-docx) · url (readability)
 agents/                   # classify · retrieval · synthesize · orchestrator
 templates/                # Jinja2 pages (projects, workspace, chat, rail, modals)
 static/                   # app.js (streaming + UI) · globals.css
+tests/                    # pytest suite (requirements-dev.txt)
+.env.example              # template for your NVIDIA_API_KEY (real .env is git-ignored)
 ```
 
 Built for the portfolio — fast, self-contained, and easy to demo. Drop in your free NVIDIA key and it's live.
