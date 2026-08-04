@@ -142,7 +142,7 @@
         e.stopPropagation();
         startCardRename(card, id);
       });
-      var delBtn = card.querySelector('[data-delete]');
+      var delBtn = card.parentElement ? card.parentElement.querySelector('[data-delete]') : null;
       if (delBtn) delBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         var p = projects.find(function (x) { return x.id === id; });
