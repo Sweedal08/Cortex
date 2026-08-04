@@ -741,7 +741,7 @@
 
   function fillMessage(mdEl, msg) {
     var citations = msg.citations || [];
-    mdEl.innerHTML = renderMarkdown(msg.content, citations);
+    if (!mdEl.children.length) mdEl.innerHTML = renderMarkdown(msg.content, citations);
     bindMd(mdEl, citations);
     var bar = mdEl.parentElement.querySelector('.js-cites');
     if (bar) renderCitationsBar(bar, citations);

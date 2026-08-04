@@ -17,7 +17,7 @@
                   <span class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Cortex</span>
                 </div>
                 <div class="rounded-3xl border border-line bg-surface px-6 py-5 shadow-card">
-                  <div class="cortex-prose js-md"></div>
+                  <div class="cortex-prose js-md">{{ m.rendered | safe if m.rendered else '' }}</div>
                   <div class="js-cites mt-5 flex flex-wrap items-center gap-2"></div>
                 </div>
               </div>

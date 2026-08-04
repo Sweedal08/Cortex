@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, HTTPException, Request, UploadFile
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -20,6 +20,7 @@ from ingest import process_source_text, set_source_error
 from parsers.docx import parse_docx
 from parsers.pdf import parse_pdf
 from parsers.url import fetch_url_content
+from render import render_markdown
 from vector import delete_chunks_for_source, keyword_search
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -147,6 +148,10 @@ async def project_page(request: Request, project_id: str):
         msg = dict(r)
         msg["citations"] = _parse_citations(msg.get("citations"))
         msg["created_at"] = int(msg.get("created_at") or 0)
+        if msg.get("role") == "assistant":
+            msg["rendered"] = render_markdown(
+                msg.get("content") or "", msg.get("citations") or []
+            )
         messages.append(msg)
 
     data = {"project": project, "sources": sources, "messages": messages}
@@ -241,7 +246,7 @@ async def add_source(request: Request):
             upload = form.get("file")
             if not project_id:
                 return JSONResponse({"error": "Project ID is required."}, status_code=400)
-            if upload is None or not isinstance(upload, UploadFile) or not upload.filename:
+            if upload is None or not getattr(upload, "filename", None):
                 return JSONResponse({"error": "No file uploaded."}, status_code=400)
 
             filename = upload.filename or ""
@@ -412,7 +417,8 @@ def delete_source(source_id: str):
 # search
 # --------------------------------------------------------------------------- #
 @app.get("/api/search")
-def search(project_id: str, q: str = ""):
+def search(projectId: str = "", q: str = ""):
+    project_id = projectId.strip()
     q = q.strip()
     if not project_id or len(q) < 2:
         return {"results": []}

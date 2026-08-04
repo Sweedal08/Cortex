@@ -44,3 +44,6 @@ uvicorn*.log
 
 # local data (SQLite database + uploaded files)
 /data/
+
+# windows launcher (kept local, not pushed)
+/run.bat
