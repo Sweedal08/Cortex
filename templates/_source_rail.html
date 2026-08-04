@@ -1,0 +1,21 @@
+<div class="flex h-full flex-col">
+  <div class="px-4 pb-3 pt-5">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Sources</h2>
+      <button data-add-source class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-brand transition hover:bg-brandsoft">
+        <i data-lucide="plus" class="h-[13px] w-[13px]"></i> Add
+      </button>
+    </div>
+
+    <div class="relative mt-3">
+      <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-[15px] w-[15px] -translate-y-1/2 text-muted"></i>
+      <input id="rail-search" placeholder="Search your sources…"
+        class="w-full rounded-xl border border-line bg-white py-2 pl-9 pr-8 text-[13px] text-ink placeholder:text-muted/70 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" />
+      <button id="rail-search-clear" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted hover:bg-stone-100">
+        <i data-lucide="x" class="h-[14px] w-[14px]"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="rail-body" class="flex-1 overflow-y-auto px-4 pb-4"></div>
+</div>

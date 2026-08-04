@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Projects · Cortex{% endblock %}
+{% block content %}
+<div class="relative min-h-screen overflow-hidden">
+  <!-- ambient background -->
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="animate-blob absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-brand/15 blur-3xl"></div>
+    <div class="animate-blob absolute -right-24 top-40 h-80 w-80 rounded-full bg-fuchsia-300/20 blur-3xl" style="animation-delay:-6s"></div>
+    <div class="animate-blob absolute -bottom-24 left-10 h-80 w-80 rounded-full bg-indigo-300/15 blur-3xl" style="animation-delay:-12s"></div>
+  </div>
+
+  <!-- header -->
+  <header class="sticky top-0 z-20 border-b border-line/70 bg-paper/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div class="flex items-center gap-3">
+        <span class="relative inline-flex items-center justify-center">
+          <span class="absolute inline-flex rounded-2xl brand-gradient opacity-25 blur-md" style="width:32px;height:32px"></span>
+          <span class="relative inline-flex items-center justify-center rounded-2xl brand-gradient text-white" style="width:32px;height:32px">
+            <i data-lucide="brain-circuit" style="width:20px;height:20px"></i>
+          </span>
+        </span>
+        <span class="font-display text-xl font-semibold tracking-tight text-ink">Cortex</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted sm:inline-flex">
+          <i data-lucide="clock" class="h-[13px] w-[13px]"></i>
+          Data stays on your machine
+        </span>
+        <button id="new-project-btn" class="inline-flex items-center gap-2 rounded-xl brand-gradient px-4 py-2.5 text-sm font-semibold text-white shadow-card transition hover:brightness-110 active:scale-[0.98]">
+          <i data-lucide="plus" class="h-[17px] w-[17px]"></i>
+          New project
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 pb-24">
+    {% if projects %}
+      <div class="flex items-end justify-between pt-12">
+        <div>
+          <h1 class="font-display text-4xl font-semibold tracking-tight text-ink">Projects</h1>
+          <p class="mt-1 text-muted">{{ projects|length }} workspace{{ '' if projects|length == 1 else 's' }}</p>
+        </div>
+        <button id="new-project-btn2" class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink shadow-card transition hover:border-brand/40 hover:text-brand">
+          <i data-lucide="plus" class="h-4 w-4"></i>
+          New project
+        </button>
+      </div>
+
+      <div id="project-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {% for p in projects %}
+          <div class="animate-fade-up" style="animation-delay:{{ loop.index0 * 60 }}ms">
+            <div class="group relative">
+              <div role="button" tabindex="0" data-project-card data-id="{{ p.id }}"
+                class="relative block w-full overflow-hidden rounded-3xl border border-line bg-surface p-6 text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-pop cursor-pointer">
+                <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand via-purple-400 to-fuchsia-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+                <div class="mb-5 flex items-start justify-between gap-3">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brandsoft text-brand">
+                    <i data-lucide="folder-open" class="h-[22px] w-[22px]"></i>
+                  </span>
+                  <span class="rounded-full bg-paper px-2.5 py-1 text-[11px] font-medium text-muted" data-time-ago="{{ p.updated_at }}"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-display text-lg font-semibold leading-snug text-ink">{{ p.name }}</h3>
+                  <button data-rename title="Rename project" class="shrink-0 rounded-lg p-1 text-muted opacity-0 transition hover:bg-stone-100 hover:text-ink group-hover:opacity-100">
+                    <i data-lucide="pencil" class="h-[14px] w-[14px]"></i>
+                  </button>
+                </div>
+                <div class="mt-4 flex items-center gap-4 text-[13px] text-muted">
+                  <span class="inline-flex items-center gap-1.5">
+                    <i data-lucide="file-text" class="h-[14px] w-[14px]"></i>
+                    {{ p.source_count }} source{{ '' if p.source_count == 1 else 's' }}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <i data-lucide="message-square" class="h-[14px] w-[14px]"></i>
+                    {{ p.question_count }} question{{ '' if p.question_count == 1 else 's' }}
+                  </span>
+                </div>
+              </div>
+              <button data-delete title="Delete project" aria-label="Delete {{ p.name }}"
+                class="absolute right-4 top-16 rounded-full p-2 text-muted opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100">
+                <i data-lucide="trash-2" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="flex flex-col items-center pt-20 text-center animate-fade-up">
+        <div class="relative mb-8">
+          <div class="absolute inset-0 rounded-3xl brand-gradient opacity-20 blur-2xl"></div>
+          <div class="relative flex h-24 w-24 items-center justify-center rounded-3xl border border-line bg-surface shadow-pop">
+            <i data-lucide="sparkles" class="h-10 w-10 text-brand"></i>
+          </div>
+        </div>
+        <h1 class="max-w-2xl font-display text-5xl font-semibold leading-[1.08] tracking-tight text-ink md:text-6xl">
+          Your AI research <span class="brand-text">workspace</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-inksoft">
+          Upload PDFs and links, then ask precise questions and get
+          grounded, cited answers — like NotebookLM, built for deep
+          research with an agentic engine underneath.
+        </p>
+        <button id="new-project-btn3" class="mt-9 inline-flex items-center gap-2.5 rounded-2xl brand-gradient px-7 py-3.5 text-base font-semibold text-white shadow-pop transition hover:brightness-110 active:scale-[0.98]">
+          <i data-lucide="plus" class="h-5 w-5"></i>
+          Create your first project
+        </button>
+
+        <div class="mt-20 grid w-full gap-4 md:grid-cols-3">
+          <div class="rounded-3xl border border-line bg-surface p-6 text-left shadow-card animate-fade-up">
+            <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-brandsoft text-brand">
+              <i data-lucide="upload-cloud" class="h-5 w-5"></i>
+            </span>
+            <h3 class="font-display text-lg font-semibold text-ink">Upload sources</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">Drop PDFs or paste URLs. Cortex reads and indexes every page instantly.</p>
+          </div>
+          <div class="rounded-3xl border border-line bg-surface p-6 text-left shadow-card animate-fade-up" style="animation-delay:90ms">
+            <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-brandsoft text-brand">
+              <i data-lucide="sparkles" class="h-5 w-5"></i>
+            </span>
+            <h3 class="font-display text-lg font-semibold text-ink">Ask anything</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">Ask grounded questions and compare sources side-by-side.</p>
+          </div>
+          <div class="rounded-3xl border border-line bg-surface p-6 text-left shadow-card animate-fade-up" style="animation-delay:180ms">
+            <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-brandsoft text-brand">
+              <i data-lucide="message-square" class="h-5 w-5"></i>
+            </span>
+            <h3 class="font-display text-lg font-semibold text-ink">Get cited answers</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">Every claim links back to its source. No hallucinated facts — just evidence.</p>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </main>
+
+  <!-- new project modal -->
+  <div id="new-project-modal" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-backdrop absolute inset-0 bg-stone-950/40 backdrop-blur-sm animate-fade-in"></div>
+    <div class="relative w-full max-w-lg rounded-3xl bg-white shadow-pop animate-fade-up overflow-hidden">
+      <button id="new-project-close" aria-label="Close" class="absolute right-4 top-4 z-10 rounded-full p-1.5 text-muted transition hover:bg-stone-100 hover:text-ink">
+        <i data-lucide="x" class="h-[18px] w-[18px]"></i>
+      </button>
+      <div class="p-8">
+        <div class="mb-6 flex items-center gap-3">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl brand-gradient text-white shadow-card">
+            <i data-lucide="sparkles" class="h-5 w-5"></i>
+          </span>
+          <div>
+            <h2 class="font-display text-2xl font-semibold text-ink">Name your project</h2>
+            <p class="text-sm text-muted">Your private research workspace</p>
+          </div>
+        </div>
+        <form id="new-project-form">
+          <input id="new-project-name" autofocus placeholder="e.g. Quantum Computing Research" maxlength="80"
+            class="w-full rounded-2xl border border-line bg-paper px-4 py-3.5 text-[15px] text-ink placeholder:text-muted/70 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" />
+          <p id="new-project-error" class="mt-2 hidden text-sm text-red-600"></p>
+          <div class="mt-6 flex items-center justify-end gap-3">
+            <button type="button" id="new-project-cancel" class="rounded-xl px-4 py-2.5 text-sm font-medium text-muted transition hover:bg-stone-100 hover:text-ink">Cancel</button>
+            <button type="submit" id="new-project-submit" class="inline-flex items-center gap-2 rounded-xl brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+              <span id="new-project-submit-label">Create project</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {% include "_confirm.html" %}
+</div>
+<script id="cortex-data" type="application/json">{{ data | tojson }}</script>
+{% endblock %}

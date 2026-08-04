@@ -1,0 +1,18 @@
+<div class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" id="confirm-modal">
+  <div class="modal-backdrop absolute inset-0 bg-stone-950/40 backdrop-blur-sm animate-fade-in"></div>
+  <div class="relative w-full max-w-sm rounded-3xl bg-white shadow-pop animate-fade-up overflow-hidden">
+    <div class="p-8 text-center">
+      <span class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-500">
+        <i data-lucide="alert-triangle" class="h-[26px] w-[26px]"></i>
+      </span>
+      <h2 id="confirm-title" class="font-display text-xl font-semibold text-ink"></h2>
+      <p id="confirm-description" class="mt-2 text-sm leading-relaxed text-muted"></p>
+      <div class="mt-7 flex items-center justify-center gap-3">
+        <button id="confirm-cancel" class="rounded-xl px-5 py-2.5 text-sm font-medium text-muted transition hover:bg-stone-100 hover:text-ink">Cancel</button>
+        <button id="confirm-ok" class="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:bg-red-700 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+          <span id="confirm-ok-label">Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

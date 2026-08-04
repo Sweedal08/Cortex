@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Cortex — AI Research Workspace{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', path='/favicon.ico') }}" />
+  <meta name="description" content="Cortex is a NotebookLM-style AI research assistant. Upload PDFs and URLs, then ask grounded, cited questions about your sources." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', path='/globals.css') }}" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#faf8f3',
+            surface: '#ffffff',
+            ink: '#1c1917',
+            inksoft: '#44403c',
+            muted: '#8a8580',
+            line: '#e8e4dc',
+            linebold: '#dcd6cb',
+            brand: '#7c3aed',
+            branddeep: '#5b21b6',
+            brandsoft: '#f3eefc',
+            brandlight: '#ede6fb',
+            ember: '#f59e0b',
+            ok: '#16a34a',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Fraunces', 'Georgia', 'Times New Roman', 'serif'],
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px -8px rgba(28, 25, 23, 0.1)',
+            pop: '0 4px 12px rgba(28, 25, 23, 0.08), 0 24px 48px -12px rgba(28, 25, 23, 0.18)',
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</head>
+<body>
+  {% block content %}{% endblock %}
+</body>
+</html>

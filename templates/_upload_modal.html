@@ -1,0 +1,70 @@
+<div id="upload-modal" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div class="modal-backdrop absolute inset-0 bg-stone-950/40 backdrop-blur-sm animate-fade-in"></div>
+  <div class="relative w-full max-w-xl rounded-3xl bg-white shadow-pop animate-fade-up overflow-hidden">
+    <button id="upload-close" aria-label="Close" class="absolute right-4 top-4 z-10 rounded-full p-1.5 text-muted transition hover:bg-stone-100 hover:text-ink">
+      <i data-lucide="x" class="h-[18px] w-[18px]"></i>
+    </button>
+    <div class="p-8">
+      <h2 class="font-display text-2xl font-semibold text-ink">Add sources</h2>
+      <p class="mt-1 text-sm text-muted">Upload documents or pages — Cortex will index them so you can ask questions.</p>
+
+      <!-- tabs -->
+      <div class="mt-6 flex rounded-xl bg-paper p-1">
+        <button data-tab="file" class="tab-btn flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold transition">
+          <i data-lucide="file-text" class="h-4 w-4"></i> Upload file
+        </button>
+        <button data-tab="url" class="tab-btn flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold transition">
+          <i data-lucide="link-2" class="h-4 w-4"></i> Paste URL
+        </button>
+      </div>
+
+      <div class="mt-5">
+        <div id="tab-file">
+          <input id="file-input" type="file" accept=".pdf,.docx,.txt,.md,.csv,.html,.htm,.json,.xml,.log,.py,.js,.ts" class="hidden" />
+          <div id="dropzone" class="flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-linebold bg-surface px-6 py-10 transition hover:border-brand/50 hover:bg-brandsoft/40 cursor-pointer">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl brand-gradient text-white shadow-card">
+              <i data-lucide="upload-cloud" class="h-[22px] w-[22px]"></i>
+            </span>
+            <p id="dropzone-label" class="mt-3 text-sm font-semibold text-ink">Drag &amp; drop a file here</p>
+            <p class="mt-1 text-xs text-muted">PDF, DOCX, TXT, MD, CSV, HTML, and other text files</p>
+          </div>
+        </div>
+
+        <div id="tab-url" class="hidden">
+          <form id="url-form" class="flex gap-2">
+            <input id="url-input" placeholder="https://example.com/article"
+              class="flex-1 rounded-xl border border-line bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" />
+            <button type="submit" class="rounded-xl brand-gradient px-5 text-sm font-semibold text-white shadow-card transition hover:brightness-110 disabled:opacity-50">Add</button>
+          </form>
+        </div>
+
+        <div id="upload-busy" class="hidden mt-5 flex items-center gap-3 rounded-2xl border border-line bg-paper p-4">
+          <i data-lucide="loader-2" class="h-[18px] w-[18px] animate-spin text-brand"></i>
+          <p id="upload-phase" class="text-sm font-medium text-inksoft">Reading document…</p>
+          <p class="ml-auto text-xs text-muted">Analyzing &amp; embedding…</p>
+        </div>
+
+        <div id="upload-success" class="hidden mt-5 animate-fade-up rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white"><i data-lucide="check-circle-2" class="h-[18px] w-[18px]"></i></span>
+            <div class="min-w-0">
+              <p id="success-title" class="truncate text-sm font-semibold text-emerald-900"></p>
+              <p class="text-xs text-emerald-700">Added to your project — you can ask about it now.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="upload-error" class="hidden mt-5 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <i data-lucide="x" class="h-4 w-4 mt-0.5 shrink-0"></i>
+          <p id="upload-error-msg"></p>
+        </div>
+      </div>
+
+      <div id="upload-footer" class="mt-6 flex justify-end gap-3">
+        <button id="upload-again" class="hidden rounded-xl px-4 py-2.5 text-sm font-medium text-muted transition hover:bg-stone-100 hover:text-ink">Add another</button>
+        <button id="upload-done" class="hidden rounded-xl brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:brightness-110">Done</button>
+        <button id="upload-cancel" class="rounded-xl px-4 py-2.5 text-sm font-medium text-muted transition hover:bg-stone-100 hover:text-ink disabled:opacity-50">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
